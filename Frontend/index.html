@@ -376,13 +376,13 @@ input::placeholder,textarea::placeholder{color:var(--text3);}
 
     <div class="header-right">
       <div class="theme-switcher">
-        <button class="t-btn active" data-t="apple"  onclick="setTheme('apple')">☀️</button>
-        <button class="t-btn"        data-t="aurora" onclick="setTheme('aurora')">🌌</button>
-        <button class="t-btn"        data-t="sunset" onclick="setTheme('sunset')">🌅</button>
+        <button class="t-btn active" data-t="apple"  onclick="setTheme('apple')" aria-label="Light theme">☀️</button>
+        <button class="t-btn"        data-t="aurora" onclick="setTheme('aurora')" aria-label="Aurora theme">🌌</button>
+        <button class="t-btn"        data-t="sunset" onclick="setTheme('sunset')" aria-label="Sunset theme">🌅</button>
       </div>
       <!-- Color harmony picker -->
       <div class="color-picker-wrap" title="Custom accent colour">
-        <input type="color" id="accentPicker" value="#007AFF" oninput="setCustomAccent(this.value)">
+        <input type="color" id="accentPicker" aria-label="Custom accent colour" value="#007AFF" oninput="setCustomAccent(this.value)">
         <span class="picker-label">Colour</span>
       </div>
       <div class="status-chip">
@@ -406,7 +406,7 @@ input::placeholder,textarea::placeholder{color:var(--text3);}
       <h3>Connect Claude API</h3>
       <p>Your key stays in your browser only. Get one free at <strong>console.anthropic.com</strong></p>
       <div class="setup-row">
-        <input type="password" id="apiIn" placeholder="sk-ant-api03-…"/>
+        <input type="password" id="apiIn" aria-label="Anthropic API key" placeholder="sk-ant-api03-…"/>
         <button class="btn btn-p" onclick="saveKey()" style="width:100px;">Connect</button>
       </div>
     </div>
@@ -430,7 +430,7 @@ input::placeholder,textarea::placeholder{color:var(--text3);}
         <div class="card-shine"></div>
         <div class="card-hd"><span class="card-lbl">Goal</span></div>
         <div class="card-bd">
-          <textarea id="goalIn" rows="3" placeholder="What do you need to accomplish today? e.g. Study for my maths exam tomorrow"></textarea>
+          <textarea id="goalIn" aria-label="Your goal" rows="3" placeholder="What do you need to accomplish today? e.g. Study for my maths exam tomorrow"></textarea>
           <div class="goal-row">
             <span class="goal-hint">Claude will break this into a timed plan</span>
             <button class="btn btn-p" id="genBtn" onclick="generate()"><span id="genLabel">Generate Plan</span></button>
@@ -504,8 +504,8 @@ input::placeholder,textarea::placeholder{color:var(--text3);}
           </div>
         </div>
         <div class="chat-ft">
-          <input class="chat-in" id="chatIn" placeholder="How are you feeling…" onkeydown="if(event.key==='Enter')send()"/>
-          <button class="send" id="sendBtn" onclick="send()">
+          <input class="chat-in" id="chatIn" aria-label="Message the AI coach" placeholder="How are you feeling…" onkeydown="if(event.key==='Enter')send()"/>
+          <button class="send" id="sendBtn" onclick="send()" aria-label="Send message">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
             </svg>
