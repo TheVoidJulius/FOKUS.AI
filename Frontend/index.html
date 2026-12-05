@@ -1020,7 +1020,7 @@ function loadDemo(){
 
 async function callClaude(messages,sys){
   const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1500,system:sys,messages})});
-  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'API error');}
+  if(!r.ok){let msg=`API error (HTTP ${r.status})`;try{const e=await r.json();if(e.error?.message)msg=e.error.message;}catch(_){}throw new Error(msg);}
   return(await r.json()).content[0].text;
 }
 
